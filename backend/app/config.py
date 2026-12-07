@@ -13,6 +13,8 @@ class Settings:
         self.database_url = e("DATABASE_URL", "sqlite:///./data/frequencies.db")
         if self.database_url.startswith("postgres://"):
             self.database_url = self.database_url.replace("postgres://", "postgresql://", 1)
+        if self.database_url.startswith("postgresql://"):
+            self.database_url = self.database_url.replace("postgresql://", "postgresql+psycopg://", 1)
         self.jwt_secret = e("JWT_SECRET") or secrets.token_urlsafe(32)
         self.jwt_days = int(e("JWT_DAYS", "30"))
         self.public_url = e("PUBLIC_URL", "http://localhost:8000").rstrip("/")
