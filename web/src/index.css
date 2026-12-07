@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body { @apply bg-ink-950 text-mist-100 antialiased; font-feature-settings: "cv11", "ss01"; -webkit-tap-highlight-color: transparent; }
+* { scrollbar-width: thin; scrollbar-color: #243044 transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-thumb { background: #243044; border-radius: 8px; }
+
+@layer components {
+  .card { @apply bg-ink-850/90 border border-white/[0.06] rounded-2xl; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 h-11 font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-emerald-500 text-ink-950 hover:bg-emerald-400; }
+  .btn-ghost { @apply btn border border-white/10 text-mist-100 hover:bg-white/5; }
+  .btn-icon { @apply inline-flex items-center justify-center rounded-full w-10 h-10 text-mist-300 hover:text-white hover:bg-white/5 transition; }
+  .input { @apply w-full h-12 rounded-xl bg-ink-800 border border-white/[0.07] px-4 text-mist-100 placeholder:text-mist-500 outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20; }
+  .chip { @apply h-9 px-4 rounded-full text-sm font-medium border border-white/10 text-mist-300 hover:text-white transition; }
+  .chip-on { @apply bg-emerald-500 text-ink-950 border-emerald-500 hover:text-ink-950; }
+  .h-title { @apply text-xl md:text-2xl font-bold tracking-tight; }
+  .scroll-row { @apply flex gap-4 overflow-x-auto pb-2 snap-x; scrollbar-width: none; }
+  .scroll-row::-webkit-scrollbar { display: none; }
+}
+.range { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 4px; background: linear-gradient(to right, #1ed760 var(--p,0%), #2b3648 var(--p,0%)); }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(30,215,96,.35); }
+.range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 0; }
+.safe-b { padding-bottom: env(safe-area-inset-bottom); }
+.safe-t { padding-top: env(safe-area-inset-top); }

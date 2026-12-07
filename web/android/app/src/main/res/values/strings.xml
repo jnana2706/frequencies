@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Frequencies</string>
+    <string name="title_activity_main">Frequencies</string>
+    <string name="package_name">com.frequencies.music</string>
+    <string name="custom_url_scheme">com.frequencies.music</string>
+    <string name="server_host">frequencies-music.onrender.com</string>
+</resources>
